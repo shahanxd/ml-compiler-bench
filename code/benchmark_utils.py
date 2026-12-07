@@ -39,7 +39,7 @@ def benchmark_latency(
     Benchmark a callable with proper GPU synchronization.
     
     Args:
-        fn: Function to benchmark (no args — use lambda or partial)
+        fn: Function to benchmark (no args - use lambda or partial)
         warmup: Number of warmup iterations (discarded)
         repeat: Number of measured iterations
         sync: Whether to call torch.cuda.synchronize() (MUST be True for GPU)
@@ -47,7 +47,7 @@ def benchmark_latency(
     Returns:
         Dict with mean_ms, std_ms, min_ms, max_ms
     """
-    # Warmup — lets GPU clock boost, JIT compile, populate caches
+    # Warmup - lets GPU clock boost, JIT compile, populate caches
     for _ in range(warmup):
         fn()
     if sync:

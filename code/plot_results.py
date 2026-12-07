@@ -15,9 +15,7 @@ os.makedirs("results/plots", exist_ok=True)
 
 df = pd.read_csv("results/dvm_baselines.csv")
 
-# ─────────────────────────────────────────────────────────
 # Plot 1: Operator Latency Comparison (eager vs JIT)
-# ─────────────────────────────────────────────────────────
 
 ops = df[df['experiment'] == 'DVM_baseline']
 ops_eager = ops[ops['mode'] == 'eager']
@@ -48,9 +46,7 @@ plt.close()
 print("Saved: 01_operator_latency.png")
 
 
-# ─────────────────────────────────────────────────────────
 # Plot 2: BERT Latency vs Sequence Length (by batch size)
-# ─────────────────────────────────────────────────────────
 
 bert = df[df['experiment'] == 'DVM_BERT']
 
@@ -90,9 +86,7 @@ plt.close()
 print("Saved: 02_bert_latency_vs_seqlen.png")
 
 
-# ─────────────────────────────────────────────────────────
-# Plot 3: Recompilation Cost — the KEY finding
-# ─────────────────────────────────────────────────────────
+# Plot 3: Recompilation Cost - the KEY finding
 
 recomp = df[df['experiment'] == 'shape_change_cost']
 
@@ -135,9 +129,7 @@ plt.close()
 print("Saved: 03_recompilation_cost.png")
 
 
-# ─────────────────────────────────────────────────────────
 # Plot 4: BERT Speedup heatmap (JIT/Eager)
-# ─────────────────────────────────────────────────────────
 
 fig, ax = plt.subplots(figsize=(8, 5))
 

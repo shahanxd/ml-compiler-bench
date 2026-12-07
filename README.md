@@ -1,9 +1,9 @@
 # ML Compiler Benchmarks: DVM & BladeDISC Reproduction
 
-Reproduction of two ML compiler papers focused on dynamic shape compilation:
+reproducing two ML compiler papers about the same annoying problem: what do you do when tensor shapes keep changing at runtime?
 
-- **DVM** - Bytecode VM approach for dynamic tensor computation ([arXiv 2603.24239v2](https://arxiv.org/abs/2603.24239))
-- **BladeDISC** - Compiler-based symbolic shape optimization ([SIGMOD 2024](https://dl.acm.org/doi/10.1145/3626246.3653395))
+- **DVM**: bytecode VM approach for dynamic tensor computation ([arXiv 2603.24239v2](https://arxiv.org/abs/2603.24239))
+- **BladeDISC**: compiler-based symbolic shape optimization ([SIGMOD 2024](https://dl.acm.org/doi/10.1145/3626246.3653395))
 
 ## Results Summary
 
@@ -18,7 +18,7 @@ Reproduction of two ML compiler papers focused on dynamic shape compilation:
 ├── reproduction_report.pdf    # Full report with embedded figures
 ├── code/                      # All benchmark scripts
 ├── results/                   # Raw CSV measurements (81 total)
-└── plots/                     # 8 publication-quality figures
+└── plots/                     # the 8 figures
 ```
 
 ## Hardware

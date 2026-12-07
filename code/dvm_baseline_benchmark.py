@@ -15,9 +15,7 @@ from benchmark_utils import (
     BenchmarkResult, save_results, print_system_info
 )
 
-# ─────────────────────────────────────────────────────────
 # Part 1: Individual Operator Benchmarks
-# ─────────────────────────────────────────────────────────
 
 def benchmark_operators():
     print("\n" + "=" * 60)
@@ -190,9 +188,7 @@ def benchmark_operators():
     return results
 
 
-# ─────────────────────────────────────────────────────────
 # Part 2: BERT Full Model Benchmark
-# ─────────────────────────────────────────────────────────
 
 def benchmark_bert():
     print("\n" + "=" * 60)
@@ -260,9 +256,7 @@ def benchmark_bert():
     return results
 
 
-# ─────────────────────────────────────────────────────────
 # Part 3: Shape-Change Cost (the problem DVM solves)
-# ─────────────────────────────────────────────────────────
 
 def benchmark_shape_change_cost():
     """
@@ -319,9 +313,7 @@ def benchmark_shape_change_cost():
     return results
 
 
-# ─────────────────────────────────────────────────────────
 # Main
-# ─────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     print_system_info()

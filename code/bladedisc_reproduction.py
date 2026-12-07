@@ -70,9 +70,7 @@ def save(results, path):
     print(f"Saved: {path}")
 
 
-# ─────────────────────────────────────────────────────────
 # Main benchmark
-# ─────────────────────────────────────────────────────────
 
 def main():
     print("=" * 60)
@@ -101,7 +99,7 @@ def main():
     seq_lengths = [32, 64, 128, 256]
     batch_sizes = [1, 2]  # Conservative for 4GB VRAM
 
-    # ── Part 1: Baselines ──────────────────────────────
+    # part 1: baselines
     print("\n--- PART 1: BASELINE MEASUREMENTS ---")
 
     for batch in batch_sizes:
@@ -135,7 +133,7 @@ def main():
                 print(f"    OOM — skipping")
                 torch.cuda.empty_cache()
 
-    # ── Part 2: BladeDISC optimization ──────────────────
+    # part 2: bladedisc optimization
     if HAS_BLADE:
         print("\n--- PART 2: BLADEDISC OPTIMIZATION ---")
 
@@ -154,7 +152,7 @@ def main():
             compile_time = time.perf_counter() - t0
             print(f"\n  BladeDISC compile time: {compile_time:.2f}s")
 
-        # ── Part 3: Dynamic shape test (CORE CLAIM) ──────
+        # part 3: dynamic shape test (core claim)
         print("\n--- PART 3: DYNAMIC SHAPE TEST (compile once, run any shape) ---")
         print("  Model was compiled with batch=1, seq=64")
         print("  Now testing with DIFFERENT shapes:\n")
@@ -173,7 +171,7 @@ def main():
                         bs = bench(bfn)
                         bm = peak_mem(bfn)
 
-                        # Correctness check — BladeDISC returns a dict, eager returns BaseModelOutput
+                        # Correctness check - BladeDISC returns a dict, eager returns BaseModelOutput
                         out_eager = model(ids, mask, types)
                         out_blade = opt_model(ids, mask, types)
 
@@ -210,7 +208,7 @@ def main():
                                          notes=str(e)))
                     torch.cuda.empty_cache()
 
-        # ── Part 4: Compilation overhead comparison ──────
+        # part 4: compilation overhead comparison
         print("\n--- PART 4: COMPILATION OVERHEAD ---")
         print(f"  BladeDISC compile time: {compile_time:.2f}s (ONE TIME)")
 
